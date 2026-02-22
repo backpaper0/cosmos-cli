@@ -1,0 +1,56 @@
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: cosmos
+    binary: cosmos
+    main: ./cmd/cosmos
+    env:
+      - CGO_ENABLED="0"
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w
+      - -X github.com/cosmos-cli/cosmos-cli/internal/version.Version={{.Version}}
+      - -X github.com/cosmos-cli/cosmos-cli/internal/version.Commit={{.Commit}}
+      - -X github.com/cosmos-cli/cosmos-cli/internal/version.BuildDate={{.Date}}
+
+archives:
+  - id: cosmos
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: "checksums.txt"
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-snapshot"
+
+release:
+  draft: true
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"

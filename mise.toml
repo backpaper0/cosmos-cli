@@ -1,0 +1,28 @@
+[tools]
+go = "1.23.0"
+goreleaser = "2.13.2"
+golangci-lint = "2.10.1"
+
+[tasks.build]
+description = "ローカル用シングルバイナリをビルド"
+run = "go build -ldflags \"-X github.com/cosmos-cli/cosmos-cli/internal/version.Version=dev\" -o bin/cosmos ./cmd/cosmos"
+
+[tasks.build-all]
+description = "全プラットフォーム向けバイナリをビルド (goreleaser)"
+run = "goreleaser build --clean --snapshot"
+
+[tasks.test]
+description = "ユニットテストとカバレッジを実行"
+run = "go test -cover ./..."
+
+[tasks.lint]
+description = "golangci-lint を実行"
+run = "golangci-lint run ./..."
+
+[tasks.fix]
+description = "コードフォーマットと自動修正可能な Lint エラーを修正"
+run = "golangci-lint run --fix ./..."
+
+[tasks.clean]
+description = "ビルド成果物を削除"
+run = "rm -rf bin/ dist/"
