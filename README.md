@@ -330,6 +330,11 @@ cosmos database list --context dev
 
 ## Development
 
+This project is developed with [Claude Code](https://claude.ai/code) and [cc-sdd](https://github.com/gotalab/cc-sdd), a Spec-Driven Development (SDD) workflow for AI-assisted development.
+
+- **Claude Code** — Anthropic's CLI-based AI coding assistant, used for implementation, refactoring, and code review
+- **cc-sdd** — A Kiro-style spec-driven development framework that structures AI-assisted development through Requirements → Design → Tasks → Implementation phases
+
 This project uses [mise](https://mise.jdx.dev/) for task management.
 
 ### Build, Test, Lint

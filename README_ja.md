@@ -330,6 +330,11 @@ cosmos database list --context dev
 
 ## 開発
 
+このプロジェクトは [Claude Code](https://claude.ai/code) と [cc-sdd](https://github.com/gotalab/cc-sdd) を活用して開発しています。
+
+- **Claude Code** — Anthropic が提供する CLI ベースの AI コーディングアシスタント。実装・リファクタリング・コードレビューに活用
+- **cc-sdd** — Kiro スタイルの仕様駆動開発（SDD）フレームワーク。要件定義 → 設計 → タスク → 実装 のフェーズを構造化し、AI 支援開発を推進
+
 このプロジェクトはタスク管理に [mise](https://mise.jdx.dev/) を使用しています。
 
 ### ビルド・テスト・リント
