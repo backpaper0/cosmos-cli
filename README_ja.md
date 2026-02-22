@@ -1,6 +1,6 @@
 # cosmos-cli
 
-[![CI](https://github.com/cosmos-cli/cosmos-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/cosmos-cli/cosmos-cli/actions/workflows/ci.yml)
+[![CI](https://github.com/backpaper0/cosmos-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/backpaper0/cosmos-cli/actions/workflows/ci.yml)
 [![Go Version](https://img.shields.io/badge/go-1.23-blue)](https://go.dev)
 
 Azure Cosmos DB NoSQL API のリソース（データベース、コンテナ、ドキュメント、クエリ）をターミナルから直接管理するシングルバイナリの CLI ツールです。
